@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quan ly buoi hoc</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --text: #172033;  
+      --muted: #6b7280;
+      --line: #dfe5ee;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #059669;
+      --warning: #b45309;
+      --shadow: 0 18px 50px rgba(23, 32, 51, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      letter-spacing: 0;
+    }
+
+    .title-block p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 0 14px;
+      color: var(--text);
+      background: #eef2f7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(23, 32, 51, 0.10);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger {
+      color: #fff;
+      background: var(--danger);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 8px 30px rgba(23, 32, 51, 0.05);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 24px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search {
+      width: min(420px, 100%);
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .search:focus,
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: auto;
+      box-shadow: 0 14px 40px rgba(23, 32, 51, 0.07);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    th {
+      color: #4b5563;
+      font-size: 12px;
+      text-transform: uppercase;
+      background: #f9fbfd;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .lesson-name {
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .file-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .file-link:hover {
+      text-decoration: underline;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 0 10px;
+      color: #065f46;
+      background: #d1fae5;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .empty {
+      padding: 42px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .action-cell {
+      position: relative;
+      width: 70px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: #f3f6fb;
+    }
+
+    .menu {
+      position: fixed;
+      z-index: 30;
+      min-width: 168px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 6px;
+      display: none;
+    }
+
+    .menu.open {
+      display: block;
+    }
+
+    .menu button {
+      width: 100%;
+      min-height: 38px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      text-align: left;
+      padding: 0 10px;
+      color: var(--text);
+    }
+
+    .menu button:hover {
+      background: #f3f6fb;
+    }
+
+    .menu .danger {
+      color: var(--danger);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.52);
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: min(760px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .modal-subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 16px 22px 22px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: #374151;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      padding: 11px 12px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+    }
+
+    .current-file {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      background: #fafcff;
+    }
+
+    .current-file button {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .detail-hero {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 18px;
+    }
+
+    .detail-hero h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: #fff;
+    }
+
+    .detail-item span {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-item strong,
+    .detail-item p {
+      display: block;
+      margin: 7px 0 0;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 70;
+      display: none;
+      max-width: min(420px, calc(100vw - 36px));
+      border-radius: var(--radius);
+      background: #111827;
+      color: #fff;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 18px;
+      }
+
+      .topbar,
+      .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .stats,
+      .form-grid,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .modal-body,
+      .modal-header,
+      .modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>Dashboard buoi hoc</h1>
+        <p>Quan ly noi dung, lich hoc, file bai tap va file nop bai cua hoc vien.</p>
+      </div>
+      <button class="btn btn-primary" id="openCreateBtn" type="button">+ Them buoi hoc</button>
+    </header>
+
+    <section class="stats" aria-label="Thong ke">
+      <div class="stat">
+        <span>Tong buoi hoc</span>
+        <strong id="totalLessons">0</strong>
+      </div>
+      <div class="stat">
+        <span>Co file bai tap</span>
+        <strong id="totalExerciseFiles">0</strong>
+      </div>
+      <div class="stat">
+        <span>Co file nop bai</span>
+        <strong id="totalSubmissionFiles">0</strong>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Cong cu">
+      <input class="search" id="searchInput" type="search" placeholder="Tim theo ten, noi dung, ngay hoc...">
+      <button class="btn btn-ghost" id="seedBtn" type="button">Tao du lieu mau</button>
+    </section>
+
+    <section class="table-wrap" aria-label="Danh sach buoi hoc">
+      <table>
+        <thead>
+          <tr>
+            <th>Ten buoi hoc</th>
+            <th>Noi dung</th>
+            <th>Ngay</th>
+            <th>Gio</th>
+            <th>File bai tap</th>
+            <th>File nop bai</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="lessonRows"></tbody>
+      </table>
+      <div class="empty" id="emptyState">Chua co buoi hoc nao. Bam "Them buoi hoc" de tao moi.</div>
+    </section>
+  </main>
+
+  <div class="menu" id="actionMenu" role="menu" aria-label="Menu hanh dong">
+    <button type="button" data-action="detail">Chi tiet</button>
+    <button type="button" data-action="edit">Chinh sua</button>
+    <button class="danger" type="button" data-action="delete">Xoa</button>
+  </div>
+
+  <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+    <section class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="lessonModalTitle">Them buoi hoc</h2>
+          <p class="modal-subtitle">Nhap thong tin buoi hoc va tai len cac file lien quan.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="lessonModal" aria-label="Dong">x</button>
+      </div>
+      <form id="lessonForm">
+        <div class="modal-body">
+          <input type="hidden" id="lessonId">
+          <div class="form-grid">
+            <div class="field">
+              <label for="lessonTitle">Ten buoi hoc</label>
+              <input id="lessonTitle" type="text" required placeholder="Vi du: Buoi 1 - HTML co ban">
+            </div>
+            <div class="field">
+              <label for="lessonDate">Ngay hoc</label>
+              <input id="lessonDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="lessonTime">Gio hoc</label>
+              <input id="lessonTime" type="time" required>
+            </div>
+            <div class="field">
+              <label for="lessonTeacher">Giang vien / lop</label>
+              <input id="lessonTeacher" type="text" placeholder="Vi du: Lop Frontend A">
+            </div>
+            <div class="field full">
+              <label for="lessonContent">Noi dung bai hoc</label>
+              <textarea id="lessonContent" required placeholder="Tom tat noi dung, yeu cau va ghi chu cho buoi hoc"></textarea>
+            </div>
+            <div class="field">
+              <label for="exerciseFile">Upload file bai tap cua bai hoc</label>
+              <input id="exerciseFile" type="file">
+              <div class="current-file" id="exerciseCurrent">Chua co file bai tap</div>
+            </div>
+            <div class="field">
+              <label for="submissionFile">Upload file nop bai tap cua hoc vien</label>
+              <input id="submissionFile" type="file">
+              <div class="current-file" id="submissionCurrent">Chua co file nop bai</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" type="button" data-close="lessonModal">Huy</button>
+          <button class="btn btn-primary" type="submit">Luu buoi hoc</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <section class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="detailTitle">Chi tiet buoi hoc</h2>
+          <p class="modal-subtitle">Thong tin day du cua buoi hoc da chon.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="detailModal" aria-label="Dong">x</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" type="button" data-close="detailModal">Dong</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <section class="modal" style="max-width: 460px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="confirmTitle">Xoa buoi hoc?</h2>
+          <p class="modal-subtitle" id="confirmText">Hanh dong nay khong the hoan tac.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close="confirmModal" aria-label="Dong">x</button>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" type="button" data-close="confirmModal">Huy</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn" type="button">Xac nhan xoa</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const DB_NAME = 'lesson-dashboard-db';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'lessons';
+
+    const state = {
+      db: null,
+      lessons: [],
+      filteredLessons: [],
+      activeLessonId: null,
+      pendingDeleteId: null,
+      removedFiles: {
+        exerciseFile: false,
+        submissionFile: false
+      }
+    };
+
+    const els = {
+      rows: document.getElementById('lessonRows'),
+      empty: document.getElementById('emptyState'),
+      search: document.getElementById('searchInput'),
+      actionMenu: document.getElementById('actionMenu'),
+      lessonModal: document.getElementById('lessonModal'),
+      detailModal: document.getElementById('detailModal'),
+      confirmModal: document.getElementById('confirmModal'),
+      lessonForm: document.getElementById('lessonForm'),
+      lessonModalTitle: document.getElementById('lessonModalTitle'),
+      lessonId: document.getElementById('lessonId'),
+      lessonTitle: document.getElementById('lessonTitle'),
+      lessonDate: document.getElementById('lessonDate'),
+      lessonTime: document.getElementById('lessonTime'),
+      lessonTeacher: document.getElementById('lessonTeacher'),
+      lessonContent: document.getElementById('lessonContent'),
+      exerciseFile: document.getElementById('exerciseFile'),
+      submissionFile: document.getElementById('submissionFile'),
+      exerciseCurrent: document.getElementById('exerciseCurrent'),
+      submissionCurrent: document.getElementById('submissionCurrent'),
+      detailBody: document.getElementById('detailBody'),
+      confirmText: document.getElementById('confirmText'),
+      confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+      totalLessons: document.getElementById('totalLessons'),
+      totalExerciseFiles: document.getElementById('totalExerciseFiles'),
+      totalSubmissionFiles: document.getElementById('totalSubmissionFiles'),
+      toast: document.getElementById('toast'),
+      openCreateBtn: document.getElementById('openCreateBtn'),
+      seedBtn: document.getElementById('seedBtn')
+    };
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            store.createIndex('createdAt', 'createdAt', { unique: false });
+          }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function transaction(mode = 'readonly') {
+      return state.db.transaction(STORE_NAME, mode).objectStore(STORE_NAME);
+    }
+
+    function getAllLessons() {
+      return new Promise((resolve, reject) => {
+        const request = transaction().getAll();
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function saveLesson(lesson) {
+      return new Promise((resolve, reject) => {
+        const request = transaction('readwrite').put(lesson);
+        request.onsuccess = () => resolve(lesson);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function removeLesson(id) {
+      return new Promise((resolve, reject) => {
+        const request = transaction('readwrite').delete(id);
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function escapeHtml(value = '') {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function uid() {
+      if (crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+      return `lesson-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function formatDate(value) {
+      if (!value) return 'Chua co ngay';
+      const date = new Date(`${value}T00:00:00`);
+      return new Intl.DateTimeFormat('vi-VN', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(date);
+    }
+
+    function formatBytes(bytes = 0) {
+      if (!bytes) return '';
+      const units = ['B', 'KB', 'MB', 'GB'];
+      let size = bytes;
+      let unitIndex = 0;
+      while (size >= 1024 && unitIndex < units.length - 1) {
+        size /= 1024;
+        unitIndex += 1;
+      }
+      return `${size.toFixed(size >= 10 || unitIndex === 0 ? 0 : 1)} ${units[unitIndex]}`;
+    }
+
+    function fileToRecord(file) {
+      if (!file) return Promise.resolve(null);
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          resolve({
+            name: file.name,
+            type: file.type || 'application/octet-stream',
+            size: file.size,
+            data: reader.result
+          });
+        };
+        reader.onerror = () => reject(reader.error);
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    function makeDownloadUrl(fileRecord) {
+      if (!fileRecord || !fileRecord.data) return null;
+      const blob = new Blob([fileRecord.data], { type: fileRecord.type });
+      return URL.createObjectURL(blob);
+    }
+
+    function renderFileLink(fileRecord) {
+      if (!fileRecord) return '<span class="muted">Chua co file</span>';
+      const url = makeDownloadUrl(fileRecord);
+      return `<a class="file-link" href="${url}" download="${escapeHtml(fileRecord.name)}">${escapeHtml(fileRecord.name)}</a><div class="muted">${formatBytes(fileRecord.size)}</div>`;
+    }
+
+    function getLessonById(id) {
+      return state.lessons.find((lesson) => lesson.id === id);
+    }
+
+    function sortLessons(lessons) {
+      return [...lessons].sort((a, b) => {
+        const left = `${a.date || ''} ${a.time || ''}`;
+        const right = `${b.date || ''} ${b.time || ''}`;
+        return right.localeCompare(left);
+      });
+    }
+
+    function applySearch() {
+      const keyword = els.search.value.trim().toLowerCase();
+      if (!keyword) {
+        state.filteredLessons = sortLessons(state.lessons);
+      } else {
+        state.filteredLessons = sortLessons(state.lessons).filter((lesson) => {
+          const haystack = [
+            lesson.title,
+            lesson.content,
+            lesson.teacher,
+            lesson.date,
+            lesson.time,
+            lesson.exerciseFile?.name,
+            lesson.submissionFile?.name
+          ].join(' ').toLowerCase();
+          return haystack.includes(keyword);
+        });
+      }
+      render();
+    }
+
+    function renderStats() {
+      els.totalLessons.textContent = state.lessons.length;
+      els.totalExerciseFiles.textContent = state.lessons.filter((lesson) => lesson.exerciseFile).length;
+      els.totalSubmissionFiles.textContent = state.lessons.filter((lesson) => lesson.submissionFile).length;
+    }
+
+    function renderRows() {
+      els.rows.innerHTML = '';
+      els.empty.style.display = state.filteredLessons.length ? 'none' : 'block';
+
+      const fragment = document.createDocumentFragment();
+      state.filteredLessons.forEach((lesson) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>
+            <div class="lesson-name">${escapeHtml(lesson.title)}</div>
+            <div class="muted">${escapeHtml(lesson.teacher || 'Chua co thong tin lop')}</div>
+          </td>
+          <td>
+            <div>${escapeHtml(lesson.content).slice(0, 110)}${lesson.content.length > 110 ? '...' : ''}</div>
+          </td>
+          <td>${formatDate(lesson.date)}</td>
+          <td><span class="pill">${escapeHtml(lesson.time || '--:--')}</span></td>
+          <td>${renderFileLink(lesson.exerciseFile)}</td>
+          <td>${renderFileLink(lesson.submissionFile)}</td>
+          <td class="action-cell">
+            <button class="icon-btn action-trigger" type="button" aria-label="Mo menu hanh dong" data-id="${lesson.id}">...</button>
+          </td>
+        `;
+        fragment.appendChild(row);
+      });
+
+      els.rows.appendChild(fragment);
+    }
+
+    function render() {
+      renderStats();
+      renderRows();
+    }
+
+    async function refreshLessons() {
+      state.lessons = await getAllLessons();
+      applySearch();
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add('show');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => {
+        els.toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function showModal(modal) {
+      modal.classList.add('show');
+    }
+
+    function hideModal(modal) {
+      modal.classList.remove('show');
+    }
+
+    function closeActionMenu() {
+      els.actionMenu.classList.remove('open');
+      state.activeLessonId = null;
+    }
+
+    function resetFileRemovalState() {
+      state.removedFiles.exerciseFile = false;
+      state.removedFiles.submissionFile = false;
+    }
+
+    function renderCurrentFile(container, fileRecord, type) {
+      if (!fileRecord) {
+        container.textContent = type === 'exerciseFile' ? 'Chua co file bai tap' : 'Chua co file nop bai';
+        return;
+      }
+
+      container.innerHTML = `
+        <span>${escapeHtml(fileRecord.name)} - ${formatBytes(fileRecord.size)}</span>
+        <button type="button" data-remove-file="${type}">Go file</button>
+      `;
+    }
+
+    function openCreateModal() {
+      resetFileRemovalState();
+      els.lessonForm.reset();
+      els.lessonId.value = '';
+      els.lessonModalTitle.textContent = 'Them buoi hoc';
+      renderCurrentFile(els.exerciseCurrent, null, 'exerciseFile');
+      renderCurrentFile(els.submissionCurrent, null, 'submissionFile');
+      showModal(els.lessonModal);
+      els.lessonTitle.focus();
+    }
+
+    function openEditModal(lesson) {
+      resetFileRemovalState();
+      els.lessonForm.reset();
+      els.lessonId.value = lesson.id;
+      els.lessonTitle.value = lesson.title || '';
+      els.lessonDate.value = lesson.date || '';
+      els.lessonTime.value = lesson.time || '';
+      els.lessonTeacher.value = lesson.teacher || '';
+      els.lessonContent.value = lesson.content || '';
+      els.lessonModalTitle.textContent = 'Chinh sua buoi hoc';
+      renderCurrentFile(els.exerciseCurrent, lesson.exerciseFile, 'exerciseFile');
+      renderCurrentFile(els.submissionCurrent, lesson.submissionFile, 'submissionFile');
+      showModal(els.lessonModal);
+      els.lessonTitle.focus();
+    }
+
+    function openDetailModal(lesson) {
+      els.detailBody.innerHTML = `
+        <div class="detail-hero">
+          <h3>${escapeHtml(lesson.title)}</h3>
+          <div class="muted">${formatDate(lesson.date)} luc ${escapeHtml(lesson.time || '--:--')} ${lesson.teacher ? '- ' + escapeHtml(lesson.teacher) : ''}</div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span>Noi dung bai hoc</span>
+            <p>${escapeHtml(lesson.content || 'Chua co noi dung')}</p>
+          </div>
+          <div class="detail-item">
+            <span>Thong tin lop</span>
+            <strong>${escapeHtml(lesson.teacher || 'Chua co thong tin')}</strong>
+          </div>
+          <div class="detail-item">
+            <span>File bai tap cua bai hoc</span>
+            <strong>${renderFileLink(lesson.exerciseFile)}</strong>
+          </div>
+          <div class="detail-item">
+            <span>File nop bai cua hoc vien</span>
+            <strong>${renderFileLink(lesson.submissionFile)}</strong>
+          </div>
+        </div>
+      `;
+      showModal(els.detailModal);
+    }
+
+    function openDeleteConfirm(lesson) {
+      state.pendingDeleteId = lesson.id;
+      els.confirmText.textContent = `Ban co chac muon xoa "${lesson.title}"? Hanh dong nay khong the hoan tac.`;
+      showModal(els.confirmModal);
+    }
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+
+      const id = els.lessonId.value || uid();
+      const existing = getLessonById(id);
+      const [exerciseUpload, submissionUpload] = await Promise.all([
+        fileToRecord(els.exerciseFile.files[0]),
+        fileToRecord(els.submissionFile.files[0])
+      ]);
+
+      const now = new Date().toISOString();
+      const lesson = {
+        id,
+        title: els.lessonTitle.value.trim(),
+        date: els.lessonDate.value,
+        time: els.lessonTime.value,
+        teacher: els.lessonTeacher.value.trim(),
+        content: els.lessonContent.value.trim(),
+        exerciseFile: exerciseUpload || (state.removedFiles.exerciseFile ? null : existing?.exerciseFile || null),
+        submissionFile: submissionUpload || (state.removedFiles.submissionFile ? null : existing?.submissionFile || null),
+        createdAt: existing?.createdAt || now,
+        updatedAt: now
+      };
+
+      if (!lesson.title || !lesson.date || !lesson.time || !lesson.content) {
+        showToast('Vui long nhap day du ten, ngay, gio va noi dung buoi hoc.');
+        return;
+      }
+
+      await saveLesson(lesson);
+      hideModal(els.lessonModal);
+      await refreshLessons();
+      showToast(existing ? 'Da cap nhat buoi hoc.' : 'Da them buoi hoc moi.');
+    }
+
+    async function confirmDelete() {
+      if (!state.pendingDeleteId) return;
+      await removeLesson(state.pendingDeleteId);
+      state.pendingDeleteId = null;
+      hideModal(els.confirmModal);
+      await refreshLessons();
+      showToast('Da xoa buoi hoc.');
+    }
+
+    async function seedData() {
+      if (state.lessons.length) {
+        showToast('Dashboard da co du lieu, khong tao them du lieu mau.');
+        return;
+      }
+
+      await saveLesson({
+        id: uid(),
+        title: 'Buoi 1 - HTML co ban',
+        date: new Date().toISOString().slice(0, 10),
+        time: '19:30',
+        teacher: 'Lop Frontend A',
+        content: 'Lam quen cau truc HTML, the tieu de, doan van, lien ket va hinh anh.',
+        exerciseFile: null,
+        submissionFile: null,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      });
+      await refreshLessons();
+      showToast('Da tao du lieu mau.');
+    }
+
+    function bindEvents() {
+      els.openCreateBtn.addEventListener('click', openCreateModal);
+      els.seedBtn.addEventListener('click', seedData);
+      els.search.addEventListener('input', applySearch);
+      els.lessonForm.addEventListener('submit', handleSubmit);
+      els.confirmDeleteBtn.addEventListener('click', confirmDelete);
+
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('.action-trigger');
+        const closeBtn = event.target.closest('[data-close]');
+        const menuAction = event.target.closest('#actionMenu button');
+        const removeFileBtn = event.target.closest('[data-remove-file]');
+
+        if (trigger) {
+          const rect = trigger.getBoundingClientRect();
+          state.activeLessonId = trigger.dataset.id;
+          els.actionMenu.style.top = `${rect.bottom + 8}px`;
+          els.actionMenu.style.left = `${Math.max(8, Math.min(rect.left - 130, window.innerWidth - 182))}px`;
+          els.actionMenu.classList.toggle('open');
+          return;
+        }
+
+        if (menuAction) {
+          const lesson = getLessonById(state.activeLessonId);
+          const action = menuAction.dataset.action;
+          closeActionMenu();
+          if (!lesson) return;
+          if (action === 'detail') openDetailModal(lesson);
+          if (action === 'edit') openEditModal(lesson);
+          if (action === 'delete') openDeleteConfirm(lesson);
+          return;
+        }
+
+        if (closeBtn) {
+          hideModal(document.getElementById(closeBtn.dataset.close));
+          return;
+        }
+
+        if (removeFileBtn) {
+          const type = removeFileBtn.dataset.removeFile;
+          state.removedFiles[type] = true;
+          if (type === 'exerciseFile') {
+            els.exerciseFile.value = '';
+            renderCurrentFile(els.exerciseCurrent, null, type);
+          } else {
+            els.submissionFile.value = '';
+            renderCurrentFile(els.submissionCurrent, null, type);
+          }
+          return;
+        }
+
+        if (!event.target.closest('#actionMenu')) {
+          closeActionMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeActionMenu();
+          [els.lessonModal, els.detailModal, els.confirmModal].forEach(hideModal);
+        }
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (event) => {
+          if (event.target === backdrop) {
+            hideModal(backdrop);
+          }
+        });
+      });
+    }
+
+    async function init() {
+      try {
+        state.db = await openDatabase();
+        bindEvents();
+        await refreshLessons();
+      } catch (error) {
+        console.error(error);
+        showToast('Khong the khoi tao database trong trinh duyet nay.');
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
