@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quan ly buoi hoc</title>
+  <title>Quản lý buổi học</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --panel: #ffffff;
-      --text: #172033;  
-      --muted: #6b7280;
-      --line: #dfe5ee;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --success: #059669;
-      --warning: #b45309;
-      --shadow: 0 18px 50px rgba(23, 32, 51, 0.12);
+      --bg: #070b14;
+      --panel: rgba(16, 24, 39, 0.86);
+      --panel-strong: #111827;
+      --panel-soft: rgba(30, 41, 59, 0.72);
+      --text: #eef5ff;
+      --muted: #9aa8bd;
+      --line: rgba(148, 163, 184, 0.18);
+      --primary: #38bdf8;
+      --primary-dark: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
       --radius: 8px;
     }
 
@@ -29,8 +34,12 @@
       margin: 0;
       min-height: 100vh;
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.20), transparent 380px),
+        radial-gradient(circle at top right, rgba(168, 85, 247, 0.18), transparent 420px),
+        linear-gradient(180deg, #0b1220 0, #070b14 48%, #05070d 100%),
+        var(--bg);
     }
 
     button,
@@ -56,12 +65,22 @@
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 22px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(17, 24, 39, 0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
     }
 
     .title-block h1 {
       margin: 0;
       font-size: clamp(24px, 4vw, 34px);
       letter-spacing: 0;
+      background: linear-gradient(135deg, #f8fafc, #7dd3fc 48%, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .title-block p {
@@ -76,7 +95,7 @@
       border-radius: var(--radius);
       padding: 0 14px;
       color: var(--text);
-      background: #eef2f7;
+      background: var(--panel-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -86,16 +105,17 @@
 
     .btn:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(23, 32, 51, 0.10);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30);
     }
 
     .btn-primary {
       color: #fff;
-      background: var(--primary);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 12px 30px rgba(14, 165, 233, 0.26);
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: linear-gradient(135deg, #38bdf8, #1d4ed8);
     }
 
     .btn-danger {
@@ -118,9 +138,19 @@
     .stat {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 8px 30px rgba(23, 32, 51, 0.05);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, #38bdf8, #a78bfa);
     }
 
     .stat span {
@@ -147,24 +177,31 @@
       min-height: 42px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: var(--panel);
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--text);
       padding: 0 12px;
       outline: none;
     }
 
     .search:focus,
     input:focus,
-    textarea:focus {
+    textarea:focus,
+    select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #64748b;
     }
 
     .table-wrap {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 16px;
       overflow: auto;
-      box-shadow: 0 14px 40px rgba(23, 32, 51, 0.07);
+      box-shadow: var(--shadow);
     }
 
     table {
@@ -182,15 +219,23 @@
     }
 
     th {
-      color: #4b5563;
+      color: #c7d2fe;
       font-size: 12px;
       text-transform: uppercase;
-      background: #f9fbfd;
+      background: rgba(15, 23, 42, 0.94);
       letter-spacing: 0.04em;
     }
 
     tr:last-child td {
       border-bottom: 0;
+    }
+
+    tbody tr {
+      transition: background 0.18s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
     }
 
     .lesson-name {
@@ -220,8 +265,8 @@
       min-height: 28px;
       border-radius: 999px;
       padding: 0 10px;
-      color: #065f46;
-      background: #d1fae5;
+      color: #a7f3d0;
+      background: var(--success-soft);
       font-size: 12px;
       font-weight: 700;
     }
@@ -242,7 +287,7 @@
       height: 36px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #fff;
+      background: rgba(15, 23, 42, 0.86);
       color: var(--text);
       display: inline-flex;
       align-items: center;
@@ -250,14 +295,14 @@
     }
 
     .icon-btn:hover {
-      background: #f3f6fb;
+      background: rgba(56, 189, 248, 0.12);
     }
 
     .menu {
       position: fixed;
       z-index: 30;
       min-width: 168px;
-      background: #fff;
+      background: #111827;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
@@ -281,7 +326,7 @@
     }
 
     .menu button:hover {
-      background: #f3f6fb;
+      background: rgba(56, 189, 248, 0.12);
     }
 
     .menu .danger {
@@ -296,7 +341,8 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(2, 6, 23, 0.74);
+      backdrop-filter: blur(10px);
     }
 
     .modal-backdrop.show {
@@ -307,8 +353,9 @@
       width: min(760px, 100%);
       max-height: calc(100vh - 36px);
       overflow: auto;
-      border-radius: 12px;
-      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #0f172a;
       box-shadow: var(--shadow);
     }
 
@@ -322,7 +369,7 @@
       gap: 12px;
       padding: 20px 22px;
       border-bottom: 1px solid var(--line);
-      background: #fff;
+      background: rgba(15, 23, 42, 0.96);
     }
 
     .modal-title {
@@ -363,17 +410,18 @@
     }
 
     label {
-      color: #374151;
+      color: #cbd5e1;
       font-size: 13px;
       font-weight: 700;
     }
 
     input,
-    textarea {
+    textarea,
+    select {
       width: 100%;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: #fff;
+      background: rgba(15, 23, 42, 0.86);
       color: var(--text);
       outline: none;
       padding: 11px 12px;
@@ -400,7 +448,7 @@
       padding: 8px 10px;
       color: var(--muted);
       font-size: 13px;
-      background: #fafcff;
+      background: rgba(15, 23, 42, 0.62);
     }
 
     .current-file button {
@@ -415,8 +463,8 @@
       gap: 10px;
       padding: 18px;
       border-radius: var(--radius);
-      background: #eef6ff;
-      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.20);
       margin-bottom: 18px;
     }
 
@@ -435,7 +483,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 12px;
-      background: #fff;
+      background: rgba(15, 23, 42, 0.74);
     }
 
     .detail-item span {
@@ -461,7 +509,7 @@
       display: none;
       max-width: min(420px, calc(100vw - 36px));
       border-radius: var(--radius);
-      background: #111827;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #fff;
       padding: 12px 14px;
       box-shadow: var(--shadow);
@@ -506,105 +554,105 @@
   <main class="app">
     <header class="topbar">
       <div class="title-block">
-        <h1>Dashboard buoi hoc</h1>
-        <p>Quan ly noi dung, lich hoc, file bai tap va file nop bai cua hoc vien.</p>
+        <h1>Bảng điều khiển buổi học</h1>
+        <p>Quản lý nội dung, lịch học, file bài tập và file nộp bài của học viên.</p>
       </div>
-      <button class="btn btn-primary" id="openCreateBtn" type="button">+ Them buoi hoc</button>
+      <button class="btn btn-primary" id="openCreateBtn" type="button">+ Thêm buổi học</button>
     </header>
 
-    <section class="stats" aria-label="Thong ke">
+    <section class="stats" aria-label="Thống kê">
       <div class="stat">
-        <span>Tong buoi hoc</span>
+        <span>Tổng buổi học</span>
         <strong id="totalLessons">0</strong>
       </div>
       <div class="stat">
-        <span>Co file bai tap</span>
+        <span>Có file bài tập</span>
         <strong id="totalExerciseFiles">0</strong>
       </div>
       <div class="stat">
-        <span>Co file nop bai</span>
+        <span>Có file nộp bài</span>
         <strong id="totalSubmissionFiles">0</strong>
       </div>
     </section>
 
-    <section class="toolbar" aria-label="Cong cu">
-      <input class="search" id="searchInput" type="search" placeholder="Tim theo ten, noi dung, ngay hoc...">
-      <button class="btn btn-ghost" id="seedBtn" type="button">Tao du lieu mau</button>
+    <section class="toolbar" aria-label="Công cụ">
+      <input class="search" id="searchInput" type="search" placeholder="Tìm theo tên, nội dung, ngày học...">
+      <button class="btn btn-ghost" id="seedBtn" type="button">Tạo dữ liệu mẫu</button>
     </section>
 
-    <section class="table-wrap" aria-label="Danh sach buoi hoc">
+    <section class="table-wrap" aria-label="Danh sách buổi học">
       <table>
         <thead>
           <tr>
-            <th>Ten buoi hoc</th>
-            <th>Noi dung</th>
-            <th>Ngay</th>
-            <th>Gio</th>
-            <th>File bai tap</th>
-            <th>File nop bai</th>
+            <th>Tên buổi học</th>
+            <th>Nội dung</th>
+            <th>Ngày</th>
+            <th>Giờ</th>
+            <th>File bài tập</th>
+            <th>File nộp bài</th>
             <th></th>
           </tr>
         </thead>
         <tbody id="lessonRows"></tbody>
       </table>
-      <div class="empty" id="emptyState">Chua co buoi hoc nao. Bam "Them buoi hoc" de tao moi.</div>
+      <div class="empty" id="emptyState">Chưa có buổi học nào. Bấm "Thêm buổi học" để tạo mới.</div>
     </section>
   </main>
 
-  <div class="menu" id="actionMenu" role="menu" aria-label="Menu hanh dong">
-    <button type="button" data-action="detail">Chi tiet</button>
-    <button type="button" data-action="edit">Chinh sua</button>
-    <button class="danger" type="button" data-action="delete">Xoa</button>
+  <div class="menu" id="actionMenu" role="menu" aria-label="Menu hành động">
+    <button type="button" data-action="detail">Chi tiết</button>
+    <button type="button" data-action="edit">Chỉnh sửa</button>
+    <button class="danger" type="button" data-action="delete">Xóa</button>
   </div>
 
   <div class="modal-backdrop" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
     <section class="modal">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="lessonModalTitle">Them buoi hoc</h2>
-          <p class="modal-subtitle">Nhap thong tin buoi hoc va tai len cac file lien quan.</p>
+          <h2 class="modal-title" id="lessonModalTitle">Thêm buổi học</h2>
+          <p class="modal-subtitle">Nhập thông tin buổi học và tải lên các file liên quan.</p>
         </div>
-        <button class="icon-btn" type="button" data-close="lessonModal" aria-label="Dong">x</button>
+        <button class="icon-btn" type="button" data-close="lessonModal" aria-label="Đóng">×</button>
       </div>
       <form id="lessonForm">
         <div class="modal-body">
           <input type="hidden" id="lessonId">
           <div class="form-grid">
             <div class="field">
-              <label for="lessonTitle">Ten buoi hoc</label>
-              <input id="lessonTitle" type="text" required placeholder="Vi du: Buoi 1 - HTML co ban">
+              <label for="lessonTitle">Tên buổi học</label>
+              <input id="lessonTitle" type="text" required placeholder="Ví dụ: Buổi 1 - HTML cơ bản">
             </div>
             <div class="field">
-              <label for="lessonDate">Ngay hoc</label>
+              <label for="lessonDate">Ngày học</label>
               <input id="lessonDate" type="date" required>
             </div>
             <div class="field">
-              <label for="lessonTime">Gio hoc</label>
+              <label for="lessonTime">Giờ học</label>
               <input id="lessonTime" type="time" required>
             </div>
             <div class="field">
-              <label for="lessonTeacher">Giang vien / lop</label>
-              <input id="lessonTeacher" type="text" placeholder="Vi du: Lop Frontend A">
+              <label for="lessonTeacher">Giảng viên / lớp</label>
+              <input id="lessonTeacher" type="text" placeholder="Ví dụ: Lớp Frontend A">
             </div>
             <div class="field full">
-              <label for="lessonContent">Noi dung bai hoc</label>
-              <textarea id="lessonContent" required placeholder="Tom tat noi dung, yeu cau va ghi chu cho buoi hoc"></textarea>
+              <label for="lessonContent">Nội dung bài học</label>
+              <textarea id="lessonContent" required placeholder="Tóm tắt nội dung, yêu cầu và ghi chú cho buổi học"></textarea>
             </div>
             <div class="field">
-              <label for="exerciseFile">Upload file bai tap cua bai hoc</label>
+              <label for="exerciseFile">Tải lên file bài tập của bài học</label>
               <input id="exerciseFile" type="file">
-              <div class="current-file" id="exerciseCurrent">Chua co file bai tap</div>
+              <div class="current-file" id="exerciseCurrent">Chưa có file bài tập</div>
             </div>
             <div class="field">
-              <label for="submissionFile">Upload file nop bai tap cua hoc vien</label>
+              <label for="submissionFile">Tải lên file nộp bài tập của học viên</label>
               <input id="submissionFile" type="file">
-              <div class="current-file" id="submissionCurrent">Chua co file nop bai</div>
+              <div class="current-file" id="submissionCurrent">Chưa có file nộp bài</div>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-ghost" type="button" data-close="lessonModal">Huy</button>
-          <button class="btn btn-primary" type="submit">Luu buoi hoc</button>
+          <button class="btn btn-ghost" type="button" data-close="lessonModal">Hủy</button>
+          <button class="btn btn-primary" type="submit">Lưu buổi học</button>
         </div>
       </form>
     </section>
@@ -614,14 +662,14 @@
     <section class="modal">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="detailTitle">Chi tiet buoi hoc</h2>
-          <p class="modal-subtitle">Thong tin day du cua buoi hoc da chon.</p>
+          <h2 class="modal-title" id="detailTitle">Chi tiết buổi học</h2>
+          <p class="modal-subtitle">Thông tin đầy đủ của buổi học đã chọn.</p>
         </div>
-        <button class="icon-btn" type="button" data-close="detailModal" aria-label="Dong">x</button>
+        <button class="icon-btn" type="button" data-close="detailModal" aria-label="Đóng">×</button>
       </div>
       <div class="modal-body" id="detailBody"></div>
       <div class="modal-footer">
-        <button class="btn btn-primary" type="button" data-close="detailModal">Dong</button>
+        <button class="btn btn-primary" type="button" data-close="detailModal">Đóng</button>
       </div>
     </section>
   </div>
@@ -630,14 +678,14 @@
     <section class="modal" style="max-width: 460px;">
       <div class="modal-header">
         <div>
-          <h2 class="modal-title" id="confirmTitle">Xoa buoi hoc?</h2>
-          <p class="modal-subtitle" id="confirmText">Hanh dong nay khong the hoan tac.</p>
+          <h2 class="modal-title" id="confirmTitle">Xóa buổi học?</h2>
+          <p class="modal-subtitle" id="confirmText">Hành động này không thể hoàn tác.</p>
         </div>
-        <button class="icon-btn" type="button" data-close="confirmModal" aria-label="Dong">x</button>
+        <button class="icon-btn" type="button" data-close="confirmModal" aria-label="Đóng">×</button>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-ghost" type="button" data-close="confirmModal">Huy</button>
-        <button class="btn btn-danger" id="confirmDeleteBtn" type="button">Xac nhan xoa</button>
+        <button class="btn btn-ghost" type="button" data-close="confirmModal">Hủy</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn" type="button">Xác nhận xóa</button>
       </div>
     </section>
   </div>
@@ -754,7 +802,7 @@
     }
 
     function formatDate(value) {
-      if (!value) return 'Chua co ngay';
+      if (!value) return 'Chưa có ngày';
       const date = new Date(`${value}T00:00:00`);
       return new Intl.DateTimeFormat('vi-VN', {
         day: '2-digit',
@@ -799,7 +847,7 @@
     }
 
     function renderFileLink(fileRecord) {
-      if (!fileRecord) return '<span class="muted">Chua co file</span>';
+      if (!fileRecord) return '<span class="muted">Chưa có file</span>';
       const url = makeDownloadUrl(fileRecord);
       return `<a class="file-link" href="${url}" download="${escapeHtml(fileRecord.name)}">${escapeHtml(fileRecord.name)}</a><div class="muted">${formatBytes(fileRecord.size)}</div>`;
     }
@@ -853,7 +901,7 @@
         row.innerHTML = `
           <td>
             <div class="lesson-name">${escapeHtml(lesson.title)}</div>
-            <div class="muted">${escapeHtml(lesson.teacher || 'Chua co thong tin lop')}</div>
+            <div class="muted">${escapeHtml(lesson.teacher || 'Chưa có thông tin lớp')}</div>
           </td>
           <td>
             <div>${escapeHtml(lesson.content).slice(0, 110)}${lesson.content.length > 110 ? '...' : ''}</div>
@@ -863,7 +911,7 @@
           <td>${renderFileLink(lesson.exerciseFile)}</td>
           <td>${renderFileLink(lesson.submissionFile)}</td>
           <td class="action-cell">
-            <button class="icon-btn action-trigger" type="button" aria-label="Mo menu hanh dong" data-id="${lesson.id}">...</button>
+            <button class="icon-btn action-trigger" type="button" aria-label="Mở menu hành động" data-id="${lesson.id}">⋮</button>
           </td>
         `;
         fragment.appendChild(row);
@@ -911,13 +959,13 @@
 
     function renderCurrentFile(container, fileRecord, type) {
       if (!fileRecord) {
-        container.textContent = type === 'exerciseFile' ? 'Chua co file bai tap' : 'Chua co file nop bai';
+        container.textContent = type === 'exerciseFile' ? 'Chưa có file bài tập' : 'Chưa có file nộp bài';
         return;
       }
 
       container.innerHTML = `
         <span>${escapeHtml(fileRecord.name)} - ${formatBytes(fileRecord.size)}</span>
-        <button type="button" data-remove-file="${type}">Go file</button>
+        <button type="button" data-remove-file="${type}">Gỡ file</button>
       `;
     }
 
@@ -925,7 +973,7 @@
       resetFileRemovalState();
       els.lessonForm.reset();
       els.lessonId.value = '';
-      els.lessonModalTitle.textContent = 'Them buoi hoc';
+      els.lessonModalTitle.textContent = 'Thêm buổi học';
       renderCurrentFile(els.exerciseCurrent, null, 'exerciseFile');
       renderCurrentFile(els.submissionCurrent, null, 'submissionFile');
       showModal(els.lessonModal);
@@ -941,7 +989,7 @@
       els.lessonTime.value = lesson.time || '';
       els.lessonTeacher.value = lesson.teacher || '';
       els.lessonContent.value = lesson.content || '';
-      els.lessonModalTitle.textContent = 'Chinh sua buoi hoc';
+      els.lessonModalTitle.textContent = 'Chỉnh sửa buổi học';
       renderCurrentFile(els.exerciseCurrent, lesson.exerciseFile, 'exerciseFile');
       renderCurrentFile(els.submissionCurrent, lesson.submissionFile, 'submissionFile');
       showModal(els.lessonModal);
@@ -952,23 +1000,23 @@
       els.detailBody.innerHTML = `
         <div class="detail-hero">
           <h3>${escapeHtml(lesson.title)}</h3>
-          <div class="muted">${formatDate(lesson.date)} luc ${escapeHtml(lesson.time || '--:--')} ${lesson.teacher ? '- ' + escapeHtml(lesson.teacher) : ''}</div>
+          <div class="muted">${formatDate(lesson.date)} lúc ${escapeHtml(lesson.time || '--:--')} ${lesson.teacher ? '- ' + escapeHtml(lesson.teacher) : ''}</div>
         </div>
         <div class="detail-grid">
           <div class="detail-item">
-            <span>Noi dung bai hoc</span>
-            <p>${escapeHtml(lesson.content || 'Chua co noi dung')}</p>
+            <span>Nội dung bài học</span>
+            <p>${escapeHtml(lesson.content || 'Chưa có nội dung')}</p>
           </div>
           <div class="detail-item">
-            <span>Thong tin lop</span>
-            <strong>${escapeHtml(lesson.teacher || 'Chua co thong tin')}</strong>
+            <span>Thông tin lớp</span>
+            <strong>${escapeHtml(lesson.teacher || 'Chưa có thông tin')}</strong>
           </div>
           <div class="detail-item">
-            <span>File bai tap cua bai hoc</span>
+            <span>File bài tập của bài học</span>
             <strong>${renderFileLink(lesson.exerciseFile)}</strong>
           </div>
           <div class="detail-item">
-            <span>File nop bai cua hoc vien</span>
+            <span>File nộp bài của học viên</span>
             <strong>${renderFileLink(lesson.submissionFile)}</strong>
           </div>
         </div>
@@ -978,7 +1026,7 @@
 
     function openDeleteConfirm(lesson) {
       state.pendingDeleteId = lesson.id;
-      els.confirmText.textContent = `Ban co chac muon xoa "${lesson.title}"? Hanh dong nay khong the hoan tac.`;
+      els.confirmText.textContent = `Bạn có chắc muốn xóa "${lesson.title}"? Hành động này không thể hoàn tác.`;
       showModal(els.confirmModal);
     }
 
@@ -1007,14 +1055,14 @@
       };
 
       if (!lesson.title || !lesson.date || !lesson.time || !lesson.content) {
-        showToast('Vui long nhap day du ten, ngay, gio va noi dung buoi hoc.');
+        showToast('Vui lòng nhập đầy đủ tên, ngày, giờ và nội dung buổi học.');
         return;
       }
 
       await saveLesson(lesson);
       hideModal(els.lessonModal);
       await refreshLessons();
-      showToast(existing ? 'Da cap nhat buoi hoc.' : 'Da them buoi hoc moi.');
+      showToast(existing ? 'Đã cập nhật buổi học.' : 'Đã thêm buổi học mới.');
     }
 
     async function confirmDelete() {
@@ -1023,29 +1071,29 @@
       state.pendingDeleteId = null;
       hideModal(els.confirmModal);
       await refreshLessons();
-      showToast('Da xoa buoi hoc.');
+      showToast('Đã xóa buổi học.');
     }
 
     async function seedData() {
       if (state.lessons.length) {
-        showToast('Dashboard da co du lieu, khong tao them du lieu mau.');
+        showToast('Bảng điều khiển đã có dữ liệu, không tạo thêm dữ liệu mẫu.');
         return;
       }
 
       await saveLesson({
         id: uid(),
-        title: 'Buoi 1 - HTML co ban',
+        title: 'Buổi 1 - HTML cơ bản',
         date: new Date().toISOString().slice(0, 10),
         time: '19:30',
-        teacher: 'Lop Frontend A',
-        content: 'Lam quen cau truc HTML, the tieu de, doan van, lien ket va hinh anh.',
+        teacher: 'Lớp Frontend A',
+        content: 'Làm quen cấu trúc HTML, thẻ tiêu đề, đoạn văn, liên kết và hình ảnh.',
         exerciseFile: null,
         submissionFile: null,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       });
       await refreshLessons();
-      showToast('Da tao du lieu mau.');
+      showToast('Đã tạo dữ liệu mẫu.');
     }
 
     function bindEvents() {
@@ -1127,7 +1175,7 @@
         await refreshLessons();
       } catch (error) {
         console.error(error);
-        showToast('Khong the khoi tao database trong trinh duyet nay.');
+        showToast('Không thể khởi tạo cơ sở dữ liệu trong trình duyệt này.');
       }
     }
 
